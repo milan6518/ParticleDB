@@ -1,0 +1,3 @@
+engine,rows,median_ns,iqr_ns
+DuckDB Python,100000,181193700,6545600.0
+ParticleDB CLI,100000,205059700,3415500.0

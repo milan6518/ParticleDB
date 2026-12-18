@@ -1,0 +1,83 @@
+{
+  "plan": {
+    "analyzed": true,
+    "root": 3,
+    "inclusive": true,
+    "planning_ns": 88700,
+    "execution_ns": 106100,
+    "worker_ns": 0,
+    "workers": 1,
+    "partitions": 1,
+    "serial_reason": "one thread requested",
+    "join": "none",
+    "rules": [
+      "projection pushdown",
+      "zone maps"
+    ],
+    "nodes": [
+      {
+        "id": 0,
+        "name": "Scan",
+        "parameters": "events AS events",
+        "columns": [
+          "M"
+        ],
+        "children": [],
+        "rows_in": 0,
+        "rows_out": 4,
+        "batches": 2,
+        "time_ns": 69300,
+        "blocks_total": 4,
+        "blocks_skipped": 2,
+        "rows_scanned": 4,
+        "bytes_read": 34,
+        "columns_read": [
+          "M"
+        ]
+      },
+      {
+        "id": 1,
+        "name": "Filter",
+        "parameters": "M >= 100",
+        "columns": [
+          "events.M"
+        ],
+        "children": [
+          0
+        ],
+        "rows_in": 4,
+        "rows_out": 2,
+        "batches": 2,
+        "time_ns": 77900
+      },
+      {
+        "id": 2,
+        "name": "Aggregate",
+        "parameters": "(count *)",
+        "columns": [],
+        "children": [
+          1
+        ],
+        "rows_in": 2,
+        "rows_out": 1,
+        "batches": 1,
+        "time_ns": 88500
+      },
+      {
+        "id": 3,
+        "name": "Project",
+        "parameters": "(count *)",
+        "columns": [
+          "n"
+        ],
+        "children": [
+          2
+        ],
+        "rows_in": 1,
+        "rows_out": 1,
+        "batches": 1,
+        "time_ns": 89400
+      }
+    ]
+  }
+}

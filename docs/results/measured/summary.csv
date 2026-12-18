@@ -1,0 +1,24 @@
+label,sql,threads,block_rows,batch_rows,join,pruning,engine,output_rows,partitions,workers,bytes_read,skipped,blocks,median_ns,iqr_ns,speedup,efficiency
+sorted_events-full,SELECT COUNT(*) AS n FROM sorted_events WHERE M BETWEEN 90 AND 92,1,8192,1024,auto,False,ParticleDB,1,1,1,812500,0,13,3236200,867700.0,,
+join-hash,"SELECT d.name, COUNT(*) AS n FROM small AS e JOIN detectors AS d ON e.detector_id=d.id GROUP BY d.name ORDER BY d.name",1,,,,,DuckDB,256,,,,,,1882800,72700.0,,
+join-hash,"SELECT d.name, COUNT(*) AS n FROM small AS e JOIN detectors AS d ON e.detector_id=d.id GROUP BY d.name ORDER BY d.name",1,8192,1024,hash,True,ParticleDB,256,1,1,22596,0,2,540400,9650.0,,
+events-full,SELECT COUNT(*) AS n FROM events WHERE M BETWEEN 90 AND 92,1,8192,1024,auto,False,ParticleDB,1,1,1,812500,0,13,3418900,547950.0,,
+sorted_events-prune,SELECT COUNT(*) AS n FROM sorted_events WHERE M BETWEEN 90 AND 92,1,8192,1024,auto,True,ParticleDB,1,1,1,133120,11,13,660500,67100.0,,
+sorted_events-prune,SELECT COUNT(*) AS n FROM sorted_events WHERE M BETWEEN 90 AND 92,1,,,,,DuckDB,1,,,,,,597900,30800.0,,
+batch-1024,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",1,8192,1024,auto,True,ParticleDB,256,1,1,1625000,0,13,5409900,768200.0,,
+block-1024,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",1,1024,1024,auto,True,ParticleDB,256,1,1,1625000,0,98,4602900,2095800.0,,
+block-65536,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",1,65536,1024,auto,True,ParticleDB,256,1,1,1625000,0,2,4728900,679650.0,,
+join-nested,"SELECT d.name, COUNT(*) AS n FROM small AS e JOIN detectors AS d ON e.detector_id=d.id GROUP BY d.name ORDER BY d.name",1,8192,1024,nested,True,ParticleDB,256,1,1,22596,0,2,1344300,42700.0,,
+group-2,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",2,8192,1024,auto,True,ParticleDB,256,2,2,1625000,0,13,3591600,238150.0,1.732486913910235,0.8662434569551175
+group-2,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",2,,,,,DuckDB,256,,,,,,1901800,87550.0,1.0945945945945945,0.5472972972972973
+group-4,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",4,,,,,DuckDB,256,,,,,,1870900,601250.0,1.112673045058528,0.278168261264632
+group-4,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",4,8192,1024,auto,True,ParticleDB,256,4,4,1625000,0,13,3994300,295150.0,1.557819893348021,0.38945497333700524
+batch-128,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",1,8192,128,auto,True,ParticleDB,256,1,1,1625000,0,13,6683600,105750.0,,
+batch-4096,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",1,8192,4096,auto,True,ParticleDB,256,1,1,1625000,0,13,7265600,452950.0,,
+events-prune,SELECT COUNT(*) AS n FROM events WHERE M BETWEEN 90 AND 92,1,,,,,DuckDB,1,,,,,,983700,422750.0,,
+events-prune,SELECT COUNT(*) AS n FROM events WHERE M BETWEEN 90 AND 92,1,8192,1024,auto,True,ParticleDB,1,1,1,812500,0,13,4062800,896400.0,,
+block-8192,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",1,8192,1024,auto,True,ParticleDB,256,1,1,1625000,0,13,6709700,800850.0,,
+group-1,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",1,8192,1024,auto,True,ParticleDB,256,1,1,1625000,0,13,6222400,696100.0,1.0,1.0
+group-1,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",1,,,,,DuckDB,256,,,,,,2081700,179600.0,1.0,1.0
+group-8,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",8,8192,1024,auto,True,ParticleDB,256,8,8,1625000,0,13,3147900,317300.0,1.9766828679437085,0.24708535849296356
+group-8,"SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",8,,,,,DuckDB,256,,,,,,2118200,90950.0,0.9827683882541781,0.12284604853177226

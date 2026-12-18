@@ -1,0 +1,30 @@
+[
+  {
+    "file": "events.csv",
+    "seed": 42,
+    "rows": 1000000,
+    "size_bytes": 81257713,
+    "sha256": "4e01f37ccde011c5e8a7f642878764db13f947d394d802668a3bcaaa4eacf27d"
+  },
+  {
+    "file": "sorted_events.csv",
+    "seed": 42,
+    "rows": 1000000,
+    "size_bytes": 81257713,
+    "sha256": "6b6b8bce867cf16f340388d05246713c83c6dbb3260fcf46642631199ecac276"
+  },
+  {
+    "file": "events.csv",
+    "seed": 42,
+    "rows": 10000000,
+    "size_bytes": 822577807,
+    "sha256": "45b84dacb57b58db97bc198338c674f6269d3f52e300d7e7b8c179f7ae615581"
+  },
+  {
+    "file": "sorted_events.csv",
+    "seed": 42,
+    "rows": 10000000,
+    "size_bytes": 822577807,
+    "sha256": "a0fc475e88648857fd10ecba7f2821dfcaec86e483c7b6b9f6fb9233022d3dad"
+  }
+]

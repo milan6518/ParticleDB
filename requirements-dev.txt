@@ -1,0 +1,9 @@
+# Locally exercised on CPython 3.14
+duckdb==2.0.1; python_version >= '3.12'
+numpy==2.5.5; python_version >= '3.12'
+matplotlib==3.11.2; python_version >= '3.12'
+psutil==7.2.2
+# Compatibility pins for older interpreters, outside the local test matrix
+duckdb==1.3.2; python_version < '3.12'
+numpy==2.2.6; python_version < '3.12'
+matplotlib==3.10.3; python_version < '3.12'

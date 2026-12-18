@@ -1,0 +1,14 @@
+Run, M ,note
+1,2.5,low
+2,69.9,below
+3,70,lower edge
+4,89.2,inside
+5,91.25,inside
+6,91.9,inside
+7,92.0,inside
+8,109.8,inside
+9,110,upper edge
+10,,missing
+11,x,invalid
+12,NaN,nonfinite
+13,Inf,nonfinite

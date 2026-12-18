@@ -1,0 +1,11 @@
+engine,table,rows,ns,block_rows
+ParticleDB CLI,events,100000,221755500,1024
+DuckDB Python,events,100000,121339900,
+ParticleDB CLI,events,100000,226409500,8192
+DuckDB Python,detectors,256,6666400,
+ParticleDB CLI,detectors,256,13140200,8192
+DuckDB Python,small,2048,21022700,
+ParticleDB CLI,small,2048,16731800,8192
+ParticleDB CLI,sorted_events,100000,218037400,8192
+DuckDB Python,sorted_events,100000,116246200,
+ParticleDB CLI,events,100000,211423400,65536

@@ -1,0 +1,13 @@
+/build/
+/.venv/
+/work/
+/pdb_data/
+/gmon.out
+/perf.data*
+/callgrind.out.*
+/data/
+/results/
+__pycache__/
+*.py[cod]
+*.pdb.tmp.*
+/CMakeUserPresets.json

@@ -1,0 +1,188 @@
+{
+  "cpu": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "ram": 16844595200,
+  "os": "Windows-11-10.0.26300-SP0",
+  "wsl": false,
+  "compiler": "g++.exe (Rev4, Built by MSYS2 project) 16.2.0",
+  "compile_command": "C:\\msys64\\ucrt64\\bin\\g++.exe -I\"./include\" -I\"./src\" -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic -g -o CMakeFiles\\particledb_core.dir\\src\\common\\database.cpp.obj -c \".\\src\\common\\database.cpp\"",
+  "commit": null,
+  "duckdb": "2.0.1",
+  "python": "3.14.0",
+  "numpy": "2.5.5",
+  "seed": 42,
+  "rows": 100000,
+  "threads": [
+    1,
+    2,
+    4,
+    8
+  ],
+  "repeats": 7,
+  "warmup": 2,
+  "cache": "OS cache uncontrolled",
+  "join_rows": 2048,
+  "timing": "SQL to materialized result. C++ Database vs Python DuckDB fetchall. Imports separate.",
+  "configurations": [
+    {
+      "label": "sorted_events-full",
+      "sql": "SELECT COUNT(*) AS n FROM sorted_events WHERE M BETWEEN 90 AND 92",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": false,
+      "duck": false
+    },
+    {
+      "label": "join-hash",
+      "sql": "SELECT d.name, COUNT(*) AS n FROM small AS e JOIN detectors AS d ON e.detector_id=d.id GROUP BY d.name ORDER BY d.name",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "hash",
+      "pruning": true,
+      "duck": true
+    },
+    {
+      "label": "events-full",
+      "sql": "SELECT COUNT(*) AS n FROM events WHERE M BETWEEN 90 AND 92",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": false,
+      "duck": false
+    },
+    {
+      "label": "sorted_events-prune",
+      "sql": "SELECT COUNT(*) AS n FROM sorted_events WHERE M BETWEEN 90 AND 92",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": true
+    },
+    {
+      "label": "batch-1024",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": false
+    },
+    {
+      "label": "block-1024",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 1,
+      "block_rows": 1024,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": false
+    },
+    {
+      "label": "block-65536",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 1,
+      "block_rows": 65536,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": false
+    },
+    {
+      "label": "join-nested",
+      "sql": "SELECT d.name, COUNT(*) AS n FROM small AS e JOIN detectors AS d ON e.detector_id=d.id GROUP BY d.name ORDER BY d.name",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "nested",
+      "pruning": true,
+      "duck": false
+    },
+    {
+      "label": "group-2",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 2,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": true
+    },
+    {
+      "label": "group-4",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 4,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": true
+    },
+    {
+      "label": "batch-128",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 128,
+      "join": "auto",
+      "pruning": true,
+      "duck": false
+    },
+    {
+      "label": "batch-4096",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 4096,
+      "join": "auto",
+      "pruning": true,
+      "duck": false
+    },
+    {
+      "label": "events-prune",
+      "sql": "SELECT COUNT(*) AS n FROM events WHERE M BETWEEN 90 AND 92",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": true
+    },
+    {
+      "label": "block-8192",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": false
+    },
+    {
+      "label": "group-1",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 1,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": true
+    },
+    {
+      "label": "group-8",
+      "sql": "SELECT detector_id, COUNT(*) AS n, AVG(energy) AS mean_energy FROM events GROUP BY detector_id ORDER BY detector_id",
+      "threads": 8,
+      "block_rows": 8192,
+      "batch_rows": 1024,
+      "join": "auto",
+      "pruning": true,
+      "duck": true
+    }
+  ]
+}

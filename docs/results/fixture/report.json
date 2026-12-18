@@ -1,0 +1,46 @@
+{
+  "label": "SYNTHETIC FIXTURE",
+  "source": "dimuon.csv",
+  "header": [
+    "Run",
+    " M ",
+    "note"
+  ],
+  "sha256": "57cc43439daa56bbfa67079327d953681005757a34dae9c0673bfb75d023b0df",
+  "counts": {
+    "records": 13,
+    "valid": 9,
+    "empty": 1,
+    "nonnumeric": 1,
+    "nonfinite": 2
+  },
+  "published_checksum": null,
+  "downloaded_utc": null,
+  "expected_records": 13,
+  "size_matches": true,
+  "doi": null,
+  "window": {
+    "sql": "SELECT FLOOR(M) AS mass_bin, COUNT(*) AS events FROM collisions WHERE M BETWEEN 70 AND 110 GROUP BY FLOOR(M) ORDER BY mass_bin",
+    "count": 7,
+    "bins": 6,
+    "peaks": [
+      [
+        91,
+        2
+      ]
+    ],
+    "cross_check": "ParticleDB COUNT and DuckDB histogram PASS"
+  },
+  "wide": {
+    "sql": "SELECT FLOOR(M) AS mass_bin, COUNT(*) AS events FROM collisions WHERE M BETWEEN 2 AND 110 GROUP BY FLOOR(M) ORDER BY mass_bin",
+    "count": 9,
+    "bins": 8,
+    "peaks": [
+      [
+        91,
+        2
+      ]
+    ],
+    "cross_check": "ParticleDB COUNT and DuckDB histogram PASS"
+  }
+}
