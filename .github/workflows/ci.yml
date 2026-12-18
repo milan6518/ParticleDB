@@ -1,0 +1,66 @@
+name: ParticleDB
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [debug, release]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - name: Install build and test dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ cmake ninja-build libgtest-dev libbenchmark-dev
+          python -m venv .venv
+          .venv/bin/python -m pip install -r requirements-dev.txt
+      - name: Build and exercise the CLI
+        env:
+          PRESET: ${{ matrix.preset }}
+        run: |
+          source .venv/bin/activate
+          cmake --preset "$PRESET"
+          cmake --build --preset "$PRESET" --parallel 2
+          ctest --preset "$PRESET" --output-on-failure
+          python scripts/smoke.py --bin "build/$PRESET/particledb"
+          python tests/differential/run.py --bin "build/$PRESET/particledb" --seed 42 --cases 200
+      - name: Offline histogram
+        if: matrix.preset == 'release'
+        run: .venv/bin/python scripts/cern_demo.py --bin build/release/particledb --fixture --out work/fixture
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: differential-${{ matrix.preset }}
+          path: work/failures
+          if-no-files-found: ignore
+  sanitizers:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [asan, tsan]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install toolchain
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ cmake ninja-build libgtest-dev python3
+      - name: Build and test with instrumentation
+        env:
+          PRESET: ${{ matrix.preset }}
+          UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
+          TSAN_OPTIONS: halt_on_error=1
+        run: |
+          cmake --preset "$PRESET"
+          cmake --build --preset "$PRESET" --parallel 2
+          ctest --preset "$PRESET" --output-on-failure
